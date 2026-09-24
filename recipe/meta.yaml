@@ -7,11 +7,11 @@ package:
   
 source:
   fn: {{ version }}.tar.gz
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: 1b55cdc7c3998fda874d8078d2348228a6759cc5bed00f3f1fc1745ce727e43d
 
 build:
-  number: 0
+  number: 1
   script: |
     export SKBUILD_CMAKE_GENERATOR=Ninja
     pip install -v -C build.verbose=true -C cmake.define.MUMPS_ROOT=$PREFIX .           # [osx or linux]
